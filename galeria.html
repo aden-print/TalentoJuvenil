@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería y Medios | Talento Juvenil - Piura</title>
+    
+    <meta name="description" content="Mira las mejores fotos y videos de las actuaciones y ensayos de la Agrupación Folclórica Talento Juvenil en Piura. ¡Arte en movimiento!">
+    
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+               <img src="assets/images/logo.png" alt="Logo de Agrupación Folclórica Talento Juvenil">
+    <span class="logo-text">TALENTO JUVENIL</span> 
+            </a>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="acerca-de.html">Acerca de Nosotros</a></li>
+                    <li><a href="clases.html">Clases y Talleres</a></li>
+                    <li><a href="galeria.html" class="active">Galería y Medios</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Abrir Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        
+        <section class="page-title-banner bg-light section-padding">
+            <div class="container text-center">
+                <h2>Galería de Actuaciones y Multimedia</h2>
+                <p>Capturando la Pasión, el Movimiento y la Historia</p>
+            </div>
+        </section>
+
+        <section class="video-section section-padding bg-soft-gray">
+            <div class="container">
+                <h2 class="text-center">Actuaciones Destacadas</h2>
+                <p class="intro-text text-center">Mira la energía en vivo de nuestras mejores presentaciones. Haz clic para reproducir.</p>
+                
+                <div class="video-grid">
+    
+    <div class="video-item">
+        <iframe 
+            src="https://www.youtube.com/embed/FfenKC6kcbk" 
+            title="Video de Marinera Norteña"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+        <p class="video-caption">Marinera Norteña: Presentación estelar en el Festival de Piura 2024.</p>
+    </div>
+
+    <div class="video-item">
+        <iframe 
+            src="https://www.youtube.com/embed/FfenKC6kcbk" 
+            title="Video de Tondero"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+        <p class="video-caption">Tondero Piurano: Final de la categoría juvenil. Pura pasión.</p>
+    </div>
+
+    <div class="video-item">
+        <iframe 
+            src="https://www.youtube.com/embed/FfenKC6kcbk" 
+            title="Video de Danza Latinoamericana"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+        <p class="video-caption">Danza Latinoamericana: Coreografía de integración. Ritmos de Colombia y México.</p>
+    </div>
+    
+</div>
+                
+                <div class="text-center" style="margin-top: var(--spacing-md);">
+                    <a href="#" class="cta-button primary-cta" target="_blank">Visitar Nuestro Canal de YouTube</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="photo-gallery section-padding bg-light">
+            <div class="container">
+                <h2 class="text-center">Nuestros Mejores Momentos (Fotos)</h2>
+                
+                <div class="gallery-filters text-center">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="marinera">Marinera</button>
+                    <button class="filter-btn" data-filter="tondero">Tondero</button>
+                    <button class="filter-btn" data-filter="latino">Latinoamericano</button>
+                    <button class="filter-btn" data-filter="ensayo">Ensayos</button>
+                </div>
+
+                <div class="gallery-grid">
+                    
+                    <div 
+                        class="gallery-item marinera all"
+                        data-img-src="assets/images/marinera1.jpg"
+                        data-title="Marinera Norteña, Pasión y Elegancia"
+                        data-location="Concurso Nacional de Marinera, Trujillo"
+                        data-date="Enero 2024"
+                        data-desc="Nuestros campeones juveniles mostrando la tradición y el orgullo de la Marinera en el escenario más importante."
+                    >
+                        <img src="assets/images/marinera1.jpg" alt="Marinera en Concurso">
+                        <div class="overlay">Marinera: Elegancia y sincronía. (Clic para ver detalles)</div>
+                    </div>
+                    
+                    <div 
+                        class="gallery-item tondero all"
+                        data-img-src="assets/images/tondero1.jpg"
+                        data-title="Tondero, Alma Piurana"
+                        data-location="Festival de Integración de La Arena, Piura"
+                        data-date="Septiembre 2023"
+                        data-desc="El grupo Juvenil interpretando el Tondero con la energía que caracteriza a nuestra tierra."
+                    >
+                        <img src="assets/images/tondero1.jpg" alt="Tondero en pareja">
+                        <div class="overlay">Tondero: La pasión de Piura. (Clic para ver detalles)</div>
+                    </div>
+                    
+                    <div 
+                        class="gallery-item latino all"
+                        data-img-src="assets/images/latino1.jpg"
+                        data-title="Danza Latinoamericana, Ritmos y Color"
+                        data-location="Presentación en el Parque Central de Piura"
+                        data-date="Marzo 2024"
+                        data-desc="Coreografía con ritmos caribeños y andinos, celebrando la unidad de Latinoamérica."
+                    >
+                        <img src="assets/images/latino1.jpg" alt="Danza Latinoamericana grupal">
+                        <div class="overlay">Latinoamericano: Alegría grupal. (Clic para ver detalles)</div>
+                    </div>
+                    
+                    <div 
+                        class="gallery-item ensayo all"
+                        data-img-src="assets/images/ensayo1.jpg"
+                        data-title="Detrás de Escena: Ensayo y Concentración"
+                        data-location="Local de Ensayo, al lado del Mercado de La Arena"
+                        data-date="Octubre 2024"
+                        data-desc="Momentos de disciplina y camaradería. Así se construye el Talento Juvenil."
+                    >
+                        <img src="assets/images/ensayo1.jpg" alt="Ensayo grupal">
+                        <div class="overlay">Ensayo: Disciplina y camaradería. (Clic para ver detalles)</div>
+                    </div>
+                    
+                    </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <span class="close-btn">&times;</span>
+            <img id="lightbox-img" src="" alt="Imagen ampliada de la galería">
+            
+            <div class="lightbox-details">
+                <h3 id="lightbox-title"></h3>
+                <p class="meta"><i class="fas fa-map-marker-alt"></i> <span id="lightbox-location"></span></p>
+                <p class="meta"><i class="far fa-calendar-alt"></i> <span id="lightbox-date"></span></p>
+                <p id="lightbox-desc" class="description"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            
+            <div class="footer-info">
+                <h4>Talento Juvenil</h4>
+                <p>La Arena, Piura, Perú 🇵🇪</p>
+                <p>Escuela de Danza y Agrupación Folclórica.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="acerca-de.html">Nuestra Misión</a></li>
+                    <li><a href="clases.html">Inscripciones</a></li>
+                    <li><a href="contacto.html">Contrataciones</a></li>
+                </ul>
+            </div>
+            
+          <div class="footer-social">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/ramoscovenasaldair/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61566354389916" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@talento.juvenil1" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2025 Agrupación Folclórica Talento Juvenil. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

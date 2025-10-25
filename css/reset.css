@@ -1,0 +1,47 @@
+/* ============================================== */
+/* 1. RESET Y NORMALIZE BÁSICO                    */
+/* ============================================== */
+
+/* Box sizing para facilitar el diseño */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Base de tipografía */
+html {
+    font-size: 16px; 
+    scroll-behavior: smooth; 
+}
+
+body {
+    font-family: 'Poppins', sans-serif; 
+    line-height: 1.6;
+    color: var(--color-text-dark); 
+    background-color: var(--color-white);
+}
+
+/* Eliminar estilos de listas por defecto */
+ul, ol {
+    list-style: none;
+}
+
+/* Eliminar decoración de enlaces por defecto */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Resetear elementos de formulario y botones */
+button, input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* Imágenes responsivas */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}

@@ -1,0 +1,66 @@
+/* ============================================== */
+/* 1. BOTONES DE LLAMADA A LA ACCIÓN (CTAs)       */
+/* ============================================== */
+
+.cta-button {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 50px; 
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Botón Principal (Naranja Terracota - Elegante) */
+.primary-cta {
+    background-color: var(--color-accent-strong); 
+    color: var(--color-white);
+    border: 2px solid var(--color-accent-strong);
+}
+
+.primary-cta:hover {
+    background-color: var(--color-text-dark); /* Azul Marino Profundo al pasar el ratón */
+    border-color: var(--color-text-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Botón Secundario (Turquesa Sutil - Contraste) */
+.secondary-cta {
+    background-color: var(--color-accent-turq); 
+    color: var(--color-white);
+    border: 2px solid var(--color-accent-turq);
+}
+
+.secondary-cta:hover {
+    background-color: var(--color-accent-strong); /* Cambio a Naranja Terracota al pasar */
+    border-color: var(--color-accent-strong);
+    transform: translateY(-2px);
+}
+
+/* Botón Grande */
+.large-cta {
+    font-size: 1.2rem;
+    padding: 15px 30px;
+}
+
+/* ============================================== */
+/* 2. ENLACES DE TEXTO (para ver más)             */
+/* ============================================== */
+
+.link-text {
+    display: inline-block;
+    color: var(--color-text-dark);
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-text-dark);
+    padding-bottom: 3px;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.link-text:hover {
+    color: var(--color-accent-turq);
+    border-color: var(--color-accent-turq);
+}

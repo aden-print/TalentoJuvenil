@@ -1,0 +1,1040 @@
+/* ============================================== */
+/* 2. VARIABLES Y ESTILOS GLOBALES                */
+/* ============================================== */
+
+:root {
+    /* Base y Fondo */
+    --color-white: #FFFFFF;
+    --color-background-light: #FAFAFA;
+    --color-soft-gray: #EDEDED;
+    
+    /* Colores Profundos */
+    --color-text-dark: #1A234E;
+    
+    /* Acentos (Refinados del Logo) */
+    --color-accent-strong: #E87028;
+    --color-accent-soft: #EBB432;
+    --color-accent-turq: #008C99;
+    
+    /* Espaciado */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    
+    /* Sombra para profesionalismo */
+    --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Estilos de Tipografía Global */
+h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text-dark);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+/* Contenedor central */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* Clases de utilidad y Fondos */
+.section-padding { padding: var(--spacing-lg) 0; }
+.text-center { text-align: center; }
+.bg-light { background-color: var(--color-background-light); }
+.bg-soft-gray { background-color: var(--color-soft-gray); }
+.bg-white-accent {
+    background-color: var(--color-white);
+    border-top: 5px solid var(--color-accent-soft); 
+}
+.bg-dark-blue {
+    background-color: var(--color-text-dark); 
+    color: var(--color-white);
+}
+.bg-dark-blue h2 { color: var(--color-white); }
+
+
+/* ============================================== */
+/* 3. ESTILOS DE CABECERA Y NAVEGACIÓN (HEADER)   */
+/* ============================================== */
+
+.main-header {
+    background-color: var(--color-accent-soft); 
+    box-shadow: var(--shadow-light);
+    position: sticky; 
+    top: 0;
+    z-index: 1000; 
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md); 
+}
+
+/* LOGO MÁS GRANDE */
+.logo img {
+    height: 80px; 
+    width: auto;
+    transition: height 0.3s; 
+}
+
+.nav-list {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.nav-list a {
+    font-weight: 600;
+    transition: color 0.3s;
+    padding: var(--spacing-xs) 0;
+    color: var(--color-text-dark); 
+}
+
+.nav-list a:hover, .nav-list a.active {
+    color: var(--color-accent-turq); 
+    border-bottom: 3px solid var(--color-accent-turq);
+}
+
+/* OCULTAR MENÚ HAMBURGUESA POR DEFECTO EN ESCRITORIO */
+.menu-toggle { display: none; }
+
+
+/* ============================================== */
+/* 4. SECCIÓN HERO (PORTADA) - CON FOTO DE FONDO  */
+/* ============================================== */
+
+.hero-section {
+    position: relative;
+    height: 90vh; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    
+    background-image: url('../assets/images/portada.jpg'); 
+    background-size: cover;
+    background-position: center;
+}
+
+/* Oscurecimiento para que el texto resalte */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(26, 35, 78, 0.75); 
+    z-index: 5;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    color: var(--color-white);
+    max-width: 900px;
+    padding: var(--spacing-md);
+}
+
+.hero-content h1 {
+    color: var(--color-white);
+    font-size: 3.8rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.hero-content .slogan {
+    color: var(--color-white); 
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: var(--spacing-lg);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* ============================================== */
+/* 5. SECCIÓN INTRO Y ALCANCE (GRID adaptable)    */
+/* ============================================== */
+.intro-scope h2 { margin-bottom: var(--spacing-sm); }
+.intro-text {
+    max-width: 800px;
+    margin: 0 auto var(--spacing-lg);
+    font-size: 1.15rem;
+}
+
+.scope-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.scope-cards .card {
+    background-color: var(--color-white);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.scope-cards .card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 15px rgba(26, 35, 78, 0.2);
+}
+
+.scope-cards .card i {
+    font-size: 2.5rem;
+    color: var(--color-accent-strong); 
+    margin-bottom: var(--spacing-sm);
+}
+
+/* ============================================== */
+/* 6. SECCIÓN PROMOCIÓN Y CONTRATACIÓN            */
+/* ============================================== */
+.classes-promo p { margin-bottom: var(--spacing-md); }
+
+.hiring-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; 
+}
+.hiring-text { max-width: 70%; }
+
+
+/* ============================================== */
+/* 7. SECCIÓN TESTIMONIOS/LOGROS (CARRUSEL MÓVIL) */
+/* ============================================== */
+.testimonial-carousel {
+    display: flex;
+    overflow-x: auto; 
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) 0;
+    margin-bottom: var(--spacing-md);
+    -ms-overflow-style: none;
+    scrollbar-width: none; 
+}
+.testimonial-carousel::-webkit-scrollbar { display: none; }
+
+.testimonial-card {
+    flex: 0 0 450px; 
+    background-color: var(--color-soft-gray); 
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ============================================== */
+/* 8. PIE DE PÁGINA (FOOTER - GRID RESPONSIVO)    */
+/* ============================================== */
+
+.main-footer {
+    background-color: var(--color-text-dark); 
+    color: var(--color-white);
+    padding: var(--spacing-lg) 0 var(--spacing-sm);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-links a:hover { color: var(--color-accent-turq); }
+
+.social-icons a {
+    display: inline-block;
+    font-size: 1.5rem;
+    margin-right: var(--spacing-sm);
+    color: var(--color-accent-soft); 
+}
+
+.social-icons a:hover { color: var(--color-accent-turq); }
+
+.footer-copyright {
+    text-align: center;
+    padding-top: var(--spacing-sm);
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+
+/* ============================================== */
+/* 10. ESTILOS ESPECÍFICOS DE ACERCA DE NOSOTROS  */
+/* ============================================== */
+
+/* Misión y Visión Grid */
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--spacing-md);
+    text-align: center;
+}
+
+.mission-item i {
+    font-size: 2.5rem;
+    color: var(--color-accent-strong); 
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Historia (Flexbox para imagen y texto) */
+.history-flex {
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.history-text {
+    flex: 1;
+}
+
+.history-image {
+    flex: 1;
+    max-width: 45%; 
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.history-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Equipo */
+.team-cards {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.team-member {
+    flex: 0 0 300px; 
+    background-color: var(--color-white);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: var(--shadow-light);
+}
+
+.team-member img {
+    width: 100%;
+    height: 250px; /* Ajuste para que las imágenes del equipo no sean tan altas */
+    object-fit: cover; 
+    border-radius: 4px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.team-member .role {
+    font-weight: 600;
+    color: var(--color-accent-turq);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Logros */
+.achievement-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.achievement-item {
+    background-color: var(--color-white);
+    padding: var(--spacing-md);
+    border-left: 5px solid var(--color-accent-strong);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.achievement-item i {
+    font-size: 1.5rem;
+    color: var(--color-accent-strong);
+    margin-right: var(--spacing-xs);
+}
+
+
+/* ============================================== */
+/* 11. ESTILOS ESPECÍFICOS DE CLASES Y TALLERES   */
+/* ============================================== */
+
+/* Subtítulo grande para el banner */
+.h1-subtitle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    color: var(--color-white);
+}
+
+/* Beneficios Grid */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.benefit-item {
+    padding: var(--spacing-md);
+    background-color: var(--color-white);
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    transition: transform 0.3s;
+}
+
+.benefit-item:hover {
+    transform: translateY(-5px);
+}
+
+.benefit-item i {
+    font-size: 2.5rem;
+    color: var(--color-accent-turq); 
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Oferta de Estilos de Danza */
+.styles-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.style-card {
+    background-color: var(--color-soft-gray);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: var(--shadow-light);
+}
+
+.style-card img {
+    width: 100%;
+    height: 220px; /* Ajustada para una mejor proporción en PC */
+    object-fit: cover;
+    display: block;
+}
+
+.style-card h3 {
+    padding: var(--spacing-sm) var(--spacing-md) 0;
+}
+.style-card p {
+    padding: 0 var(--spacing-md) var(--spacing-md);
+}
+
+
+/* Horario y Ubicación Layout */
+.schedule-flex {
+    display: flex;
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-md);
+}
+
+.schedule-table, .location-info {
+    flex: 1;
+}
+
+/* Estilo de la tabla de horarios */
+.schedule-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--spacing-sm);
+    background-color: var(--color-white);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.schedule-table th, .schedule-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-soft-gray);
+}
+
+.schedule-table thead {
+    background-color: var(--color-text-dark); 
+    color: var(--color-white);
+}
+
+/* Información de Ubicación */
+.location-info {
+    background-color: var(--color-white);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+}
+
+.location-detail {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+.warning-note {
+    background-color: var(--color-accent-soft); 
+    padding: var(--spacing-sm);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Estilo específico para la imagen de Tondero que quieres alinear arriba */
+.align-top-image img {
+    object-position: top;
+}
+
+
+/* ============================================== */
+/* 12. ESTILOS ESPECÍFICOS DE GALERÍA Y MEDIOS    */
+/* ============================================== */
+
+/* Videos */
+/* Videos */
+.video-grid {
+display: grid;
+/* ✨ SOLUCIÓN: Permite que se creen múltiples columnas de 300px o más */
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+gap: var(--spacing-md);
+margin-top: var(--spacing-lg);
+}
+
+.video-item {
+    background-color: var(--color-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+}
+
+.video-item iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    height: auto;
+    display: block;
+}
+
+.video-caption {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-weight: 600;
+    color: var(--color-text-dark);
+}
+
+/* Filtros de Galería (Botones) */
+.gallery-filters {
+    margin: var(--spacing-md) 0 var(--spacing-lg);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; 
+    gap: 10px;
+}
+
+.filter-btn {
+    background-color: var(--color-background-light);
+    color: var(--color-text-dark);
+    border: 2px solid var(--color-soft-gray);
+    padding: 8px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.filter-btn:hover {
+    background-color: var(--color-accent-turq);
+    color: var(--color-white);
+}
+
+.filter-btn.active {
+    background-color: var(--color-accent-strong); 
+    color: var(--color-white);
+    border-color: var(--color-accent-strong);
+}
+
+/* Parrilla de Imágenes */
+.gallery-grid {
+    display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: var(--color-soft-gray);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px; /* Fotos más grandes y proporcionadas en PC */
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* OVERLAY CON INDICADOR "VER MÁS" (Ajustado para que el texto siempre sea visible) */
+.gallery-item .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 10px; /* Aumentado el padding para el texto */
+    background-color: rgba(26, 35, 78, 0.7); 
+    color: var(--color-white);
+    font-weight: 600;
+    font-size: 0.9rem;
+    /* Se mantiene visible por defecto, y solo cambia de opacidad si se desea animar al hover */
+    opacity: 1; /* HACEMOS EL OVERLAY SIEMPRE VISIBLE */
+    transition: background-color 0.3s; /* Transición para el color de fondo si lo deseas */
+    
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+/* Texto de la descripción (dentro del overlay) */
+.gallery-item .overlay::before {
+    content: attr(data-title);
+    max-width: 70%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Indicador 'Ver más' */
+.gallery-item .overlay::after {
+    content: 'Ver más →'; 
+    color: var(--color-accent-soft); 
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0; 
+    margin-left: 10px;
+}
+
+/* Efecto al pasar el ratón: solo un ligero cambio de color si el overlay ya es visible */
+.gallery-item:hover .overlay {
+    background-color: rgba(26, 35, 78, 0.85); /* Un poco más oscuro al hover */
+}
+
+
+/* ============================================== */
+/* LIGHTBOX (Visor de Fotos Ampliado)             */
+/* ============================================== */
+.lightbox {
+    display: none; 
+    position: fixed;
+    z-index: 2000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9); 
+    padding: var(--spacing-md);
+}
+
+.lightbox-content {
+    position: relative;
+    margin: 5% auto; 
+    width: 90%;
+    max-width: 1000px;
+    background-color: var(--color-white);
+    border-radius: 8px;
+    overflow: hidden;
+    animation-name: zoom;
+    animation-duration: 0.6s;
+    display: flex; 
+}
+
+/* Animación de apertura */
+@keyframes zoom {
+    from {transform: scale(0.1)} 
+    to {transform: scale(1)}
+}
+
+/* Botón de cerrar (X) */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    color: var(--color-white);
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    z-index: 2005;
+    cursor: pointer;
+}
+.close-btn:hover {
+    color: var(--color-accent-strong);
+}
+
+/* Imagen y Detalles */
+#lightbox-img {
+    width: 60%; 
+    height: auto;
+    object-fit: contain;
+    background-color: var(--color-text-dark); 
+}
+
+.lightbox-details {
+    width: 40%; 
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.lightbox-details h3 {
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--color-soft-gray);
+    padding-bottom: var(--spacing-xs);
+}
+
+.lightbox-details .meta {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: var(--spacing-xs);
+}
+
+.lightbox-details .meta i {
+    color: var(--color-accent-strong);
+    margin-right: 5px;
+}
+
+.lightbox-details .description {
+    margin-top: var(--spacing-md);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+
+/* ============================================== */
+/* 13. ESTILOS ESPECÍFICOS DE CONTACTO            */
+/* ============================================== */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: var(--spacing-lg);
+}
+
+.contact-form-container h3 {
+    margin-bottom: var(--spacing-sm);
+}
+.form-instruction {
+    margin-bottom: var(--spacing-md);
+    color: #555;
+}
+
+/* Estilos del Formulario */
+.contact-form .form-group {
+    margin-bottom: var(--spacing-sm);
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form input[type="subject"], 
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-soft-gray);
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--color-accent-strong);
+    outline: none;
+    box-shadow: 0 0 5px rgba(232, 112, 40, 0.2);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+/* Información de Contacto (Columna 2) */
+.contact-info-details {
+    background-color: var(--color-white);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    height: fit-content; 
+}
+
+.contact-info-details h3 {
+    color: var(--color-accent-strong);
+    border-bottom: 2px solid var(--color-soft-gray);
+    padding-bottom: var(--spacing-xs);
+    margin-bottom: var(--spacing-md);
+}
+
+.contact-info-details .info-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--spacing-md);
+}
+
+.contact-info-details .info-item i {
+    font-size: 1.5rem;
+    color: var(--color-accent-turq);
+    margin-bottom: 5px;
+}
+
+.contact-info-details .info-item h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.contact-info-details .info-item a, 
+.contact-info-details .info-item p {
+    font-size: 1rem;
+    color: #555;
+}
+.contact-info-details .info-item a:hover {
+    color: var(--color-accent-turq);
+    text-decoration: underline;
+}
+
+/* MAPA */
+.map-section {
+    padding-bottom: var(--spacing-lg);
+}
+
+.map-section h2 {
+    margin-bottom: var(--spacing-md);
+}
+
+.map-container {
+    width: 100%;
+    height: 400px; 
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+}
+
+/* ============================================== */
+/* 9. RESPONSIVIDAD (MÓVIL) - CORREGIDO Y UNIFICADO                       */
+/* ============================================== */
+
+/* ============================================== */
+/* 9. RESPONSIVIDAD (MÓVIL) - CORRECCIÓN FINAL    */
+/* ============================================== */
+
+@media (max-width: 768px) {
+    
+    /* *************************************** */
+    /* MENÚ HAMBURGUESA Y HEADER (CORRECCIÓN FINAL) */
+    /* *************************************** */
+    
+    /* Mostrar botón hamburguesa y darle estilo de barras */
+    .menu-toggle {
+        display: flex; 
+        flex-direction: column;
+        justify-content: space-around;
+        height: 30px; 
+        width: 30px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 1002; 
+        transition: transform 0.3s;
+    }
+    .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background-color: var(--color-text-dark); 
+        border-radius: 2px;
+        transition: all 0.3s ease-in-out; 
+    }
+    .menu-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Ocultar menú de escritorio y preparar para desplegar */
+    .main-nav {
+        display: none; 
+        position: absolute;
+        top: 80px; 
+        left: 0;
+        width: 100%;
+        background-color: var(--color-text-dark); 
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+    }
+    
+    /* Estilo para el menú desplegado (añadido por JS) */
+    .main-nav.active {
+        display: block;
+    }
+
+    /* Estilos del NAV desplegado */
+    .nav-list {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px 0;
+    }
+    .nav-list li {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+    }
+    .nav-list a {
+        color: var(--color-white);
+        padding: 15px var(--spacing-md);
+        display: block;
+        font-size: 1.1rem;
+        border-bottom: none !important;
+    }
+    .nav-list a:hover, .nav-list a.active {
+        color: var(--color-accent-soft);
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* *************************************** */
+    /* AJUSTES GENERALES DE RESPONSIVIDAD */
+    /* *************************************** */
+
+    /* Hero Section */
+    h1 { font-size: 1.8rem; } 
+    h2 { font-size: 1.5rem; } 
+    .hero-content h1 { font-size: 2rem; } 
+    .hero-content .slogan { font-size: 1rem; }
+    .hero-section { 
+        padding-top: 80px; 
+        height: 70vh; 
+    }
+    
+    /* Logo, Generales y Footer */
+    .logo img { height: 50px; } 
+    .testimonial-card { flex: 0 0 90vw; } 
+    .footer-grid { text-align: center; }
+
+    /* Acerca de Nosotros (10) */
+    .history-flex { flex-direction: column; }
+    .history-image { max-width: 100%; order: -1; margin-bottom: var(--spacing-md); }
+    .team-cards { flex-direction: column; align-items: center; }
+    .team-member { flex: 0 0 100%; max-width: 350px; }
+
+    /* Clases (11) */
+    .schedule-flex { flex-direction: column; }
+    .location-info { margin-top: var(--spacing-md); }
+    .styles-cards {
+        grid-template-columns: 1fr; 
+    }
+    .style-card img {
+        height: 250px; 
+    }
+
+    /* Galería (12) - SOLUCIÓN DE ESPACIADO Y TAMAÑO */
+    .video-grid {
+    /* ✨ CLAVE: Define el contenedor como una cuadrícula */
+    display: grid; 
+    
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: var(--spacing-md);
+ margin-top: var(--spacing-lg);
+}
+   /* Parrilla de Imágenes */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+}
+    .gallery-item img { 
+        /* Aumentamos la altura para que se vean más grandes y proporcionadas */
+        height: 200px; 
+    }
+    .hide-on-mobile { display: none !important; }
+
+    /* Lightbox Móvil */
+    .lightbox-content { flex-direction: column; margin: 20px auto; width: 95%; max-height: 90vh; overflow-y: auto; }
+    #lightbox-img { width: 100%; max-height: 60vh; object-fit: cover; }
+    .lightbox-details { width: 100%; order: 1; }
+    
+    /* Contacto (13) */
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-info-details { order: -1; margin-bottom: var(--spacing-md); }
+    .hiring-flex { flex-direction: column; gap: var(--spacing-md); text-align: center; }
+    .hiring-text { max-width: 100%; }
+    .hire-button { width: 100%; }
+}
+/* Estilos para pantallas grandes que usan el mismo punto de quiebre */
+@media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-info-details { order: -1; margin-bottom: var(--spacing-md); }
+}
+/* ------------------------------------------------ */
+/* A. ESTILOS GENERALES (VISTA PC) */
+/* ------------------------------------------------ */
+
+/* Modificar la clase .logo para alinear la imagen y el texto */
+.main-header .logo {
+    display: flex; /* Alinea los elementos (imagen y texto) en línea */
+    align-items: center; /* Centra verticalmente */
+    gap: 10px; /* Espacio entre la imagen y el texto */
+    text-decoration: none;
+}
+
+/* Estilo para el texto "TALENTO JUVENIL" */
+.logo-text {
+    font-size: 1.5rem; /* Tamaño prominente en PC */
+    font-weight: 700;
+    color: var(--color-text-dark); /* Color oscuro para que resalte */
+    line-height: 1; 
+    text-transform: uppercase;
+    /* Evita que el texto cambie de color al pasar el ratón por la navegación */
+}
+@media (max-width: 768px) {
+    
+    /* ... (Estilos existentes) ... */
+
+    /* Logo, Generales y Footer */
+    .logo img { height: 50px; } 
+
+    /* ✨ Ajuste del texto del logo en vista móvil */
+    .logo-text {
+        font-size: 1.1rem; /* Reducido para que quepa junto al logo en el móvil */
+    }
+
+    /* ... (Resto de estilos) ... */
+}
