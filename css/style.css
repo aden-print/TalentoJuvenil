@@ -1,5 +1,38 @@
 /* ============================================== */
-/* 2. VARIABLES Y ESTILOS GLOBALES                */
+/* 1. RESET Y NORMALIZE BÁSICO */
+/* ============================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* FIX: SOLUCIONA EL DESBORDAMIENTO EN EL VIEWPORT */
+body {
+    overflow-x: hidden; /* Oculta cualquier contenido que se salga del ancho */
+    width: 100%;       /* Asegura que el cuerpo ocupe exactamente el 100% del viewport */
+    max-width: 100%;   /* Segunda capa de seguridad */
+    
+    /* Estilos de tipografía y fondo */
+    font-family: 'Poppins', sans-serif; 
+    line-height: 1.6;
+    color: var(--color-text-dark); 
+    background-color: var(--color-white);
+}
+
+html {
+    font-size: 14px; 
+    scroll-behavior: smooth; 
+}
+
+ul, ol { list-style: none; }
+a { text-decoration: none; color: inherit; }
+button, input, textarea, select { font-family: inherit; font-size: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* ============================================== */
+/* 2. VARIABLES Y ESTILOS GLOBALES */
 /* ============================================== */
 
 :root {
@@ -12,9 +45,9 @@
     --color-text-dark: #1A234E;
     
     /* Acentos (Refinados del Logo) */
-    --color-accent-strong: #E87028;
-    --color-accent-soft: #EBB432;
-    --color-accent-turq: #008C99;
+    --color-accent-strong: #E87028; /* Naranja/Terracota */
+    --color-accent-soft: #EBB432;   /* Amarillo/Oro */
+    --color-accent-turq: #008C99;   /* Turquesa */
     
     /* Espaciado */
     --spacing-xs: 0.5rem;
@@ -24,6 +57,12 @@
     
     /* Sombra para profesionalismo */
     --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.08);
+
+    /* --- AJUSTE DE TIPOGRAFÍA BASE (Para un tamaño "normal") --- */
+    --font-size-base: 1.0rem; 
+    --font-size-h1: 2.2rem;
+    --font-size-h2: 1.8rem;
+    --font-size-h3: 1.3rem;
 }
 
 /* Estilos de Tipografía Global */
@@ -33,11 +72,18 @@ h1, h2, h3 {
     color: var(--color-text-dark);
 }
 
-h1 { font-size: 2.5rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.5rem; }
+/* Aplicación de nueva escala tipográfica */
+h1 { font-size: var(--font-size-h1); }
+h2 { font-size: var(--font-size-h2); }
+h3 { font-size: var(--font-size-h3); }
 
-/* Contenedor central */
+/* Estilo general para Párrafos */
+p {
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+}
+
+/* Contenedor central (para el contenido) */
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -59,17 +105,77 @@ h3 { font-size: 1.5rem; }
 }
 .bg-dark-blue h2 { color: var(--color-white); }
 
+/* Botones y CTAs (Mantener al inicio) */
+.cta-button {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 50px; 
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.primary-cta {
+    background-color: var(--color-accent-strong); 
+    color: var(--color-white);
+    border: 2px solid var(--color-accent-strong);
+}
+
+.primary-cta:hover {
+    background-color: var(--color-text-dark);
+    border-color: var(--color-text-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.25);
+}
+
+.secondary-cta {
+    background-color: var(--color-accent-turq); 
+    color: var(--color-white);
+    border: 2px solid var(--color-accent-turq);
+}
+
+.secondary-cta:hover {
+    background-color: var(--color-accent-strong);
+    border-color: var(--color-accent-strong);
+    transform: translateY(-2px);
+}
+
+.large-cta {
+    font-size: 1.2rem;
+    padding: 15px 30px;
+}
+
+.link-text {
+    display: inline-block;
+    color: var(--color-text-dark);
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-text-dark);
+    padding-bottom: 3px;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.link-text:hover {
+    color: var(--color-accent-turq);
+    border-color: var(--color-accent-turq);
+}
+
 
 /* ============================================== */
-/* 3. ESTILOS DE CABECERA Y NAVEGACIÓN (HEADER)   */
+/* 3. ESTILOS DE CABECERA Y NAVEGACIÓN (HEADER) */
 /* ============================================== */
 
+/* El logo visible en la imagen parece ser un componente secundario en la barra lateral,
+   pero lo convertiremos en el header principal para la navegación sticky. */
 .main-header {
     background-color: var(--color-accent-soft); 
     box-shadow: var(--shadow-light);
     position: sticky; 
     top: 0;
     z-index: 1000; 
+    width: 100%;
 }
 
 .main-header .container {
@@ -79,11 +185,25 @@ h3 { font-size: 1.5rem; }
     padding: var(--spacing-sm) var(--spacing-md); 
 }
 
-/* LOGO MÁS GRANDE */
+/* LOGO */
+.logo {
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    text-decoration: none;
+    flex-shrink: 0; 
+}
 .logo img {
     height: 80px; 
     width: auto;
     transition: height 0.3s; 
+}
+.logo-text {
+    font-size: 1.5rem; 
+    font-weight: 700;
+    color: var(--color-text-dark); 
+    line-height: 1; 
+    text-transform: uppercase;
 }
 
 .nav-list {
@@ -108,7 +228,53 @@ h3 { font-size: 1.5rem; }
 
 
 /* ============================================== */
-/* 4. SECCIÓN HERO (PORTADA) - CON FOTO DE FONDO  */
+/* FIX CRÍTICO: ESTRUCTURA DE PÁGINA DOBLE COLUMNA */
+/* ============================================== */
+
+/* Contenedor que probablemente envuelve la barra lateral y el contenido principal */
+/* **DEBES ENVOLVER TU HTML con una clase como `page-wrapper`** */
+
+.page-wrapper {
+    display: flex; /* Esto fuerza la estructura de dos columnas */
+    min-height: 100vh;
+}
+
+/* La barra lateral donde está el logo en la imagen */
+.page-sidebar {
+    /* El ancho de la barra lateral en escritorio (manteniéndola pequeña) */
+    width: 250px; 
+    flex-shrink: 0; /* Evita que se encoja */
+    background-color: var(--color-accent-soft);
+    position: sticky;
+    top: 0;
+    height: 100vh; /* Ocupa toda la altura */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: var(--spacing-md);
+    box-shadow: var(--shadow-light);
+}
+
+/* El contenido principal a la derecha */
+.main-content {
+    flex-grow: 1;
+    width: 100%; /* Asegura que el contenido use el espacio restante */
+}
+
+/* Ajuste específico del logo dentro de la barra lateral */
+.page-sidebar .logo {
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+.page-sidebar .logo img {
+    height: 60px;
+}
+
+
+/* ============================================== */
+/* 4. SECCIÓN HERO (PORTADA) - CON FOTO DE FONDO */
 /* ============================================== */
 
 .hero-section {
@@ -147,26 +313,26 @@ h3 { font-size: 1.5rem; }
 
 .hero-content h1 {
     color: var(--color-white);
-    font-size: 3.8rem;
+    font-size: 3.5rem; 
     margin-bottom: var(--spacing-sm);
 }
 
 .hero-content .slogan {
     color: var(--color-white); 
-    font-size: 1.6rem;
+    font-size: 1.5rem; 
     font-weight: 400;
     margin-bottom: var(--spacing-lg);
     text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
 }
 
 /* ============================================== */
-/* 5. SECCIÓN INTRO Y ALCANCE (GRID adaptable)    */
+/* 5. SECCIÓN INTRO Y ALCANCE (GRID adaptable) */
 /* ============================================== */
 .intro-scope h2 { margin-bottom: var(--spacing-sm); }
 .intro-text {
     max-width: 800px;
     margin: 0 auto var(--spacing-lg);
-    font-size: 1.15rem;
+    font-size: 1.1rem;
 }
 
 .scope-cards {
@@ -197,7 +363,7 @@ h3 { font-size: 1.5rem; }
 }
 
 /* ============================================== */
-/* 6. SECCIÓN PROMOCIÓN Y CONTRATACIÓN            */
+/* 6. SECCIÓN PROMOCIÓN Y CONTRATACIÓN */
 /* ============================================== */
 .classes-promo p { margin-bottom: var(--spacing-md); }
 
@@ -221,6 +387,7 @@ h3 { font-size: 1.5rem; }
     margin-bottom: var(--spacing-md);
     -ms-overflow-style: none;
     scrollbar-width: none; 
+    scroll-snap-type: x mandatory; 
 }
 .testimonial-carousel::-webkit-scrollbar { display: none; }
 
@@ -230,11 +397,12 @@ h3 { font-size: 1.5rem; }
     padding: var(--spacing-md);
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    scroll-snap-align: start;
 }
 
 
 /* ============================================== */
-/* 8. PIE DE PÁGINA (FOOTER - GRID RESPONSIVO)    */
+/* 8. PIE DE PÁGINA (FOOTER - GRID RESPONSIVO) */
 /* ============================================== */
 
 .main-footer {
@@ -271,7 +439,7 @@ h3 { font-size: 1.5rem; }
 
 
 /* ============================================== */
-/* 10. ESTILOS ESPECÍFICOS DE ACERCA DE NOSOTROS  */
+/* 10. ESTILOS ESPECÍFICOS DE ACERCA DE NOSOTROS */
 /* ============================================== */
 
 /* Misión y Visión Grid */
@@ -295,9 +463,7 @@ h3 { font-size: 1.5rem; }
     align-items: center;
 }
 
-.history-text {
-    flex: 1;
-}
+.history-text { flex: 1; }
 
 .history-image {
     flex: 1;
@@ -332,7 +498,7 @@ h3 { font-size: 1.5rem; }
 
 .team-member img {
     width: 100%;
-    height: 250px; /* Ajuste para que las imágenes del equipo no sean tan altas */
+    height: 250px; 
     object-fit: cover; 
     border-radius: 4px;
     margin-bottom: var(--spacing-sm);
@@ -368,7 +534,7 @@ h3 { font-size: 1.5rem; }
 
 
 /* ============================================== */
-/* 11. ESTILOS ESPECÍFICOS DE CLASES Y TALLERES   */
+/* 11. ESTILOS ESPECÍFICOS DE CLASES Y TALLERES */
 /* ============================================== */
 
 /* Subtítulo grande para el banner */
@@ -425,18 +591,13 @@ h3 { font-size: 1.5rem; }
 
 .style-card img {
     width: 100%;
-    height: 220px; /* Ajustada para una mejor proporción en PC */
+    height: 220px; 
     object-fit: cover;
     display: block;
 }
 
-.style-card h3 {
-    padding: var(--spacing-sm) var(--spacing-md) 0;
-}
-.style-card p {
-    padding: 0 var(--spacing-md) var(--spacing-md);
-}
-
+.style-card h3 { padding: var(--spacing-sm) var(--spacing-md) 0; }
+.style-card p { padding: 0 var(--spacing-md) var(--spacing-md); }
 
 /* Horario y Ubicación Layout */
 .schedule-flex {
@@ -445,9 +606,7 @@ h3 { font-size: 1.5rem; }
     margin-top: var(--spacing-md);
 }
 
-.schedule-table, .location-info {
-    flex: 1;
-}
+.schedule-table, .location-info { flex: 1; }
 
 /* Estilo de la tabla de horarios */
 .schedule-table table {
@@ -495,24 +654,21 @@ h3 { font-size: 1.5rem; }
     margin-bottom: var(--spacing-md);
 }
 
-/* Estilo específico para la imagen de Tondero que quieres alinear arriba */
 .align-top-image img {
     object-position: top;
 }
 
 
 /* ============================================== */
-/* 12. ESTILOS ESPECÍFICOS DE GALERÍA Y MEDIOS    */
+/* 12. ESTILOS ESPECÍFICOS DE GALERÍA Y MEDIOS */
 /* ============================================== */
 
 /* Videos */
-/* Videos */
 .video-grid {
-display: grid;
-/* ✨ SOLUCIÓN: Permite que se creen múltiples columnas de 300px o más */
-grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-gap: var(--spacing-md);
-margin-top: var(--spacing-lg);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
 }
 
 .video-item {
@@ -569,8 +725,8 @@ margin-top: var(--spacing-lg);
 /* Parrilla de Imágenes */
 .gallery-grid {
     display: grid;
-   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md); 
 }
 
 .gallery-item {
@@ -584,7 +740,7 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
 
 .gallery-item img {
     width: 100%;
-    height: 250px; /* Fotos más grandes y proporcionadas en PC */
+    height: 250px; 
     object-fit: cover;
     display: block;
     transition: transform 0.3s;
@@ -594,27 +750,25 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
     transform: scale(1.05);
 }
 
-/* OVERLAY CON INDICADOR "VER MÁS" (Ajustado para que el texto siempre sea visible) */
+/* OVERLAY CON INDICADOR "VER MÁS" */
 .gallery-item .overlay {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    padding: 12px 10px; /* Aumentado el padding para el texto */
+    padding: 12px 10px; 
     background-color: rgba(26, 35, 78, 0.7); 
     color: var(--color-white);
     font-weight: 600;
     font-size: 0.9rem;
-    /* Se mantiene visible por defecto, y solo cambia de opacidad si se desea animar al hover */
-    opacity: 1; /* HACEMOS EL OVERLAY SIEMPRE VISIBLE */
-    transition: background-color 0.3s; /* Transición para el color de fondo si lo deseas */
+    opacity: 1; 
+    transition: background-color 0.3s; 
     
     display: flex;
     justify-content: space-between; 
     align-items: center;
 }
 
-/* Texto de la descripción (dentro del overlay) */
 .gallery-item .overlay::before {
     content: attr(data-title);
     max-width: 70%;
@@ -623,7 +777,6 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
     text-overflow: ellipsis;
 }
 
-/* Indicador 'Ver más' */
 .gallery-item .overlay::after {
     content: 'Ver más →'; 
     color: var(--color-accent-soft); 
@@ -633,14 +786,13 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
     margin-left: 10px;
 }
 
-/* Efecto al pasar el ratón: solo un ligero cambio de color si el overlay ya es visible */
 .gallery-item:hover .overlay {
-    background-color: rgba(26, 35, 78, 0.85); /* Un poco más oscuro al hover */
+    background-color: rgba(26, 35, 78, 0.85); 
 }
 
 
 /* ============================================== */
-/* LIGHTBOX (Visor de Fotos Ampliado)             */
+/* LIGHTBOX (Visor de Fotos Ampliado) */
 /* ============================================== */
 .lightbox {
     display: none; 
@@ -668,7 +820,6 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
     display: flex; 
 }
 
-/* Animación de apertura */
 @keyframes zoom {
     from {transform: scale(0.1)} 
     to {transform: scale(1)}
@@ -732,7 +883,7 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
 
 
 /* ============================================== */
-/* 13. ESTILOS ESPECÍFICOS DE CONTACTO            */
+/* 13. ESTILOS ESPECÍFICOS DE CONTACTO */
 /* ============================================== */
 
 .contact-grid {
@@ -741,18 +892,11 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
     gap: var(--spacing-lg);
 }
 
-.contact-form-container h3 {
-    margin-bottom: var(--spacing-sm);
-}
-.form-instruction {
-    margin-bottom: var(--spacing-md);
-    color: #555;
-}
+.contact-form-container h3 { margin-bottom: var(--spacing-sm); }
+.form-instruction { margin-bottom: var(--spacing-md); color: #555; }
 
 /* Estilos del Formulario */
-.contact-form .form-group {
-    margin-bottom: var(--spacing-sm);
-}
+.contact-form .form-group { margin-bottom: var(--spacing-sm); }
 
 .contact-form label {
     display: block;
@@ -782,9 +926,7 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
     box-shadow: 0 0 5px rgba(232, 112, 40, 0.2);
 }
 
-.contact-form textarea {
-    resize: vertical;
-}
+.contact-form textarea { resize: vertical; }
 
 /* Información de Contacto (Columna 2) */
 .contact-info-details {
@@ -831,18 +973,10 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
 }
 
 /* MAPA */
-.map-section {
-    padding-bottom: var(--spacing-lg);
-}
+.map-section { padding-bottom: var(--spacing-lg); }
+.map-section h2 { margin-bottom: var(--spacing-md); }
 
-.map-section h2 {
-    margin-bottom: var(--spacing-md);
-}
-
-.map-container {
-    width: 100%;
-    height: 400px; 
-}
+.map-container { width: 100%; height: 400px; }
 
 .map-container iframe {
     width: 100%;
@@ -853,18 +987,45 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
 }
 
 /* ============================================== */
-/* 9. RESPONSIVIDAD (MÓVIL) - CORREGIDO Y UNIFICADO                       */
-/* ============================================== */
-
-/* ============================================== */
-/* 9. RESPONSIVIDAD (MÓVIL) - CORRECCIÓN FINAL    */
+/* 9. RESPONSIVIDAD (MÓVIL) - CORRECCIÓN FINAL */
 /* ============================================== */
 
 @media (max-width: 768px) {
     
     /* *************************************** */
-    /* MENÚ HAMBURGUESA Y HEADER (CORRECCIÓN FINAL) */
+    /* AJUSTES DE TIPOGRAFÍA Y ESPACIADO GENERAL */
     /* *************************************** */
+    h1 { font-size: 2rem; } 
+    h2 { font-size: 1.6rem; } 
+    h3 { font-size: 1.3rem; } 
+    
+    /* FIX: Reducción de padding del contenedor para evitar desbordamiento horizontal */
+    .container {
+        padding: 0 var(--spacing-sm); /* 1rem de padding lateral */
+    }
+    .section-padding { padding: var(--spacing-md) 0; } /* Reducir a 2rem en móvil */
+
+    /* *************************************** */
+    /* FIX CRÍTICO: ESTRUCTURA DE PÁGINA DOBLE COLUMNA EN MÓVIL */
+    /* *************************************** */
+    
+    /* La página debe apilarse en una sola columna */
+    .page-wrapper {
+        display: block; 
+    }
+    
+    /* Ocultar la barra lateral que causaba el problema de ancho */
+    .page-sidebar {
+        display: none; 
+    }
+    
+    /* *************************************** */
+    /* MENÚ HAMBURGUESA Y HEADER PRINCIPAL */
+    /* *************************************** */
+    
+    /* Asegura que el logo no sea demasiado grande en el header principal */
+    .logo img { height: 50px; } 
+    .logo-text { font-size: 1.2rem; }
     
     /* Mostrar botón hamburguesa y darle estilo de barras */
     .menu-toggle {
@@ -896,7 +1057,7 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
     .main-nav {
         display: none; 
         position: absolute;
-        top: 80px; 
+        top: 70px; /* Ajustar a la altura de tu header móvil */
         left: 0;
         width: 100%;
         background-color: var(--color-text-dark); 
@@ -905,9 +1066,7 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
     }
     
     /* Estilo para el menú desplegado (añadido por JS) */
-    .main-nav.active {
-        display: block;
-    }
+    .main-nav.active { display: block; }
 
     /* Estilos del NAV desplegado */
     .nav-list {
@@ -929,24 +1088,55 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
         color: var(--color-accent-soft);
         background-color: rgba(255, 255, 255, 0.15);
     }
-
+    
     /* *************************************** */
-    /* AJUSTES GENERALES DE RESPONSIVIDAD */
+    /* FIX PARA MISIÓN Y VISIÓN (EVITA SCROLL INTERNO) */
     /* *************************************** */
-
-    /* Hero Section */
-    h1 { font-size: 1.8rem; } 
-    h2 { font-size: 1.5rem; } 
-    .hero-content h1 { font-size: 2rem; } 
-    .hero-content .slogan { font-size: 1rem; }
-    .hero-section { 
-        padding-top: 80px; 
-        height: 70vh; 
+    
+    /* Fuerza a una sola columna para que ocupen todo el ancho */
+    .mission-grid {
+        grid-template-columns: 1fr;
     }
     
-    /* Logo, Generales y Footer */
-    .logo img { height: 50px; } 
-    .testimonial-card { flex: 0 0 90vw; } 
+    /* Asegura que el texto dentro del grid use todo el ancho de su contenedor */
+    .mission-item {
+        max-width: 100%;
+        width: 100%;
+        /* Eliminar cualquier height/max-height forzado si existe en tu HTML/JS */
+        height: auto !important; 
+        max-height: none !important;
+        overflow: visible; /* Elimina la barra de scroll vertical interna */
+    }
+
+    /* *************************************** */
+    /* SECCIÓN HERO (PORTADA) */
+    /* *************************************** */
+    .hero-content h1 { font-size: 2.5rem; } 
+    .hero-content .slogan { 
+        font-size: 1.2rem;
+        margin-bottom: var(--spacing-md);
+    }
+    .hero-section { 
+        height: 60vh;
+    }
+
+    /* *************************************** */
+    /* SECCIÓN TESTIMONIOS (CARRUSEL) */
+    /* *************************************** */
+    .testimonial-carousel {
+        /* FIX: Esto asegura que el carrusel se adapte perfectamente al ancho */
+        padding-left: var(--spacing-sm); 
+        padding-right: var(--spacing-sm);
+        margin-left: calc(-1 * var(--spacing-sm));
+        margin-right: calc(-1 * var(--spacing-sm));
+    }
+    .testimonial-card { 
+        flex: 0 0 85vw; /* FIX: Ajustado para que quepa bien en el viewport */
+    } 
+
+    /* *************************************** */
+    /* OTRAS SECCIONES */
+    /* *************************************** */
     .footer-grid { text-align: center; }
 
     /* Acerca de Nosotros (10) */
@@ -958,83 +1148,49 @@ gap: var(--spacing-md); /* Espacio entre las imágenes en PC */
     /* Clases (11) */
     .schedule-flex { flex-direction: column; }
     .location-info { margin-top: var(--spacing-md); }
-    .styles-cards {
-        grid-template-columns: 1fr; 
-    }
-    .style-card img {
-        height: 250px; 
-    }
+    .styles-cards { grid-template-columns: 1fr; }
+    .style-card img { height: 250px; }
 
-    /* Galería (12) - SOLUCIÓN DE ESPACIADO Y TAMAÑO */
-    .video-grid {
-    /* ✨ CLAVE: Define el contenedor como una cuadrícula */
-    display: grid; 
-    
-grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-gap: var(--spacing-md);
- margin-top: var(--spacing-lg);
-}
-   /* Parrilla de Imágenes */
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: var(--spacing-md);
-}
-    .gallery-item img { 
-        /* Aumentamos la altura para que se vean más grandes y proporcionadas */
-        height: 200px; 
-    }
+    /* Galería (12) */
+    .gallery-item img { height: 180px; }
     .hide-on-mobile { display: none !important; }
 
-    /* Lightbox Móvil */
-    .lightbox-content { flex-direction: column; margin: 20px auto; width: 95%; max-height: 90vh; overflow-y: auto; }
-    #lightbox-img { width: 100%; max-height: 60vh; object-fit: cover; }
-    .lightbox-details { width: 100%; order: 1; }
+    /* Lightbox Móvil (Visor de Fotos) */
+    .lightbox-content { 
+        flex-direction: column; 
+        margin: 0 auto;
+        width: 100%; 
+        max-width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0;
+    }
+    #lightbox-img { 
+        width: 100%; 
+        max-height: 50vh;
+        object-fit: contain; 
+    }
+    .lightbox-details { 
+        width: 100%; 
+        order: 1; 
+        overflow-y: auto; 
+    }
+    .close-btn {
+        top: 0;
+        right: 15px;
+        color: var(--color-accent-strong); 
+        text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+    }
     
     /* Contacto (13) */
     .contact-grid { grid-template-columns: 1fr; }
     .contact-info-details { order: -1; margin-bottom: var(--spacing-md); }
     .hiring-flex { flex-direction: column; gap: var(--spacing-md); text-align: center; }
     .hiring-text { max-width: 100%; }
-    .hire-button { width: 100%; }
 }
-/* Estilos para pantallas grandes que usan el mismo punto de quiebre */
+
+/* Estilos de transición para pantallas intermedias (Tablet Vertical) */
 @media (max-width: 900px) {
     .contact-grid { grid-template-columns: 1fr; }
     .contact-info-details { order: -1; margin-bottom: var(--spacing-md); }
-}
-/* ------------------------------------------------ */
-/* A. ESTILOS GENERALES (VISTA PC) */
-/* ------------------------------------------------ */
-
-/* Modificar la clase .logo para alinear la imagen y el texto */
-.main-header .logo {
-    display: flex; /* Alinea los elementos (imagen y texto) en línea */
-    align-items: center; /* Centra verticalmente */
-    gap: 10px; /* Espacio entre la imagen y el texto */
-    text-decoration: none;
-}
-
-/* Estilo para el texto "TALENTO JUVENIL" */
-.logo-text {
-    font-size: 1.5rem; /* Tamaño prominente en PC */
-    font-weight: 700;
-    color: var(--color-text-dark); /* Color oscuro para que resalte */
-    line-height: 1; 
-    text-transform: uppercase;
-    /* Evita que el texto cambie de color al pasar el ratón por la navegación */
-}
-@media (max-width: 768px) {
-    
-    /* ... (Estilos existentes) ... */
-
-    /* Logo, Generales y Footer */
-    .logo img { height: 50px; } 
-
-    /* ✨ Ajuste del texto del logo en vista móvil */
-    .logo-text {
-        font-size: 1.1rem; /* Reducido para que quepa junto al logo en el móvil */
-    }
-
-    /* ... (Resto de estilos) ... */
 }
